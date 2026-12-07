@@ -1,0 +1,7 @@
+r3d/node_modules/
+r3d/out/
+r3d/public/sprites/
+r3d/public/mix.wav
+r3d/src/timeline.json
+episodes/*/scenes/
+__pycache__/

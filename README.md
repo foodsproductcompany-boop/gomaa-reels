@@ -36,8 +36,9 @@ Pages (the only two): Instagram **@bttmlazay** · TikTok **"بتتعمل إزا�
 5. **Render.** Run `kit/run.sh episodes/<slug>` (8–10 min) to get `videos/<slug>.mp4`. Pull 5 frames with ffmpeg and look at them.
    Check that the character is in frame, the captions read right-to-left correctly and the counter is not clipped.
 6. **Publish the file.** `git add episodes/<slug> videos/<slug>.mp4 topics.md && git commit && git push`.
-   Public URL: `https://raw.githubusercontent.com/foodsproductcompany-boop/gomaa-reels/main/videos/<slug>.mp4`
-   (check it with `curl -sI`).
+   Public URL: pin it to the commit, because `main` URLs can 404 for a few minutes after a push:
+   `https://raw.githubusercontent.com/foodsproductcompany-boop/gomaa-reels/<commit sha>/videos/<slug>.mp4`
+   (`git rev-parse HEAD`). Check that `curl -sI` returns 200.
 7. **Approval.** Send the video to the user (SendUserFile) with the caption. Send a push notification too.
    Post **only after the user replies "post"** (or approves) in that session.
 8. **Post** (Windsor.ai for Social Media, `execute_action`):

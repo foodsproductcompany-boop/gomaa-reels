@@ -4,7 +4,7 @@ Original 3D character (white galabeya, taqiyah, mustache, slippers) in the forma
 "what would X cost if you made it from scratch?" A running EGP counter climbs to an
 absurd total. Egyptian Arabic voice-over and captions. 1080x1920, 30 fps, 35–50 s.
 
-Pages (the only two): Instagram **@bttmlazay** · TikTok **"بتتعمل إزاي؟"**, both via the Windsor.ai for Social Media connector.
+Pages (the only two): Instagram **@bttmlazay** (via Windsor.ai) · TikTok **"بتتعمل إزاي؟"** / maxjj557 (via Metricool).
 
 ## Runbook for one reel (what each scheduled run does)
 
@@ -44,8 +44,10 @@ Pages (the only two): Instagram **@bttmlazay** · TikTok **"بتتعمل إزا�
 8. **Post** (Windsor.ai for Social Media, `execute_action`):
    - Instagram: connector `instagram`, account `17841457254297789`, action `create_video_post`,
      params `{video_url, caption, is_ai_generated: true, share_to_feed: true}`.
-   - TikTok: connector `tiktok_organic`, account `_000cU_B3Ux839kZmbmuIBNUJMa-qi_z-0RM`, action `create_video_post`,
-     params `{video_url, caption}`. The post arrives **private**: remind the user to make it public in the TikTok app.
+   - TikTok: **Metricool** (not Windsor, which TikTok refuses for GitHub URLs). `createScheduledPost` with blogId `8641644`
+     (only network: TikTok maxjj557), date about 3 min ahead (Africa/Cairo), `media: [raw URL]`, `providers: [{"network":"tiktok"}]`,
+     `text` = caption, `tiktokData: {privacyOption: "PUBLIC_TO_EVERYONE", title: <short title, required>, isAigc: true, ...}`.
+     Metricool copies the file and uploads it to TikTok itself. Check `getScheduledPosts` about 5 min later for "Published".
    - Add a line to `posts.md` (date, slug, results/ids) and push.
 
 ## Caption template

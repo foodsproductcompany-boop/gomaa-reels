@@ -455,13 +455,54 @@ def prop_sun():
     d.arc(S(c - 70, c - 20, c + 70, c + 80), 20, 160, fill=INK, width=8 * SS)
     return down(im)
 
+def prop_molokhia():
+    im, d = canvas(460, 320)
+    d.ellipse(S(10, 170, 450, 310), fill=(200, 205, 215))  # plate
+    d.ellipse(S(30, 180, 430, 295), fill=(235, 238, 244))
+    d.chord(S(60, 60, 300, 290), 0, 180, fill=(250, 250, 250))  # bowl
+    d.ellipse(S(60, 120, 300, 200), fill=(70, 120, 35))  # green soup
+    d.ellipse(S(85, 135, 275, 185), fill=(95, 150, 45))
+    rnd = random.Random(11)
+    for _ in range(30):
+        x, y = rnd.uniform(100, 250), rnd.uniform(140, 175)
+        d.ellipse(S(x, y, x + 8, y + 5), fill=(60, 105, 30))
+    d.arc(S(60, 120, 300, 200), 0, 180, fill=(220, 222, 228), width=5 * SS)
+    # chicken drumstick
+    d.ellipse(S(300, 150, 420, 240), fill=(196, 120, 50)); d.ellipse(S(315, 160, 400, 220), fill=(220, 150, 70))
+    d.line(S(310, 200, 260, 250), fill=(245, 238, 225), width=16 * SS)
+    d.ellipse(S(245, 238, 272, 262), fill=(245, 238, 225))
+    for i in range(3):
+        d.arc(S(140 + i * 30, 40, 170 + i * 30, 110), 200, 340, fill=(255, 255, 255), width=4 * SS)
+    return down(im)
+def prop_greens():
+    im, d = canvas(220, 280)
+    d.rectangle(S(100, 170, 120, 270), fill=(80, 130, 50))
+    for cx_, cy_ in ((110, 70), (60, 110), (160, 110), (85, 150), (140, 150), (110, 120)):
+        d.ellipse(S(cx_ - 48, cy_ - 34, cx_ + 48, cy_ + 34), fill=(60, 140, 50), outline=(40, 105, 35), width=3 * SS)
+        d.line(S(cx_ - 30, cy_, cx_ + 30, cy_), fill=(120, 190, 90), width=3 * SS)
+    d.rectangle(S(92, 200, 128, 220), fill=(200, 60, 50))
+    return down(im)
+def prop_hen():
+    im, d = canvas(260, 260)
+    d.line(S(110, 200, 105, 250), fill=(230, 150, 40), width=6 * SS); d.line(S(150, 200, 155, 250), fill=(230, 150, 40), width=6 * SS)
+    d.ellipse(S(40, 80, 220, 220), fill=(250, 248, 240), outline=(210, 205, 195), width=3 * SS)  # body
+    d.polygon(S(40, 120, 10, 70, 30, 150), fill=(245, 242, 232))  # tail
+    d.ellipse(S(160, 40, 240, 120), fill=(250, 248, 240))  # head
+    d.polygon(S(180, 45, 190, 20, 200, 40, 212, 22, 220, 48), fill=(220, 40, 40))  # comb
+    d.polygon(S(236, 75, 258, 85, 236, 92), fill=(240, 170, 40))  # beak
+    d.ellipse(S(222, 92, 236, 112), fill=(220, 40, 40))  # wattle
+    d.ellipse(S(208, 65, 220, 77), fill=INK)
+    d.arc(S(80, 110, 170, 190), 200, 340, fill=(210, 205, 195), width=5 * SS)  # wing
+    return down(im)
+
 PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_oven, dam=prop_dam,
              olive=prop_olive, olive2=prop_olive, sun=prop_sun,
              beans=lambda: prop_sack("فول", (170, 120, 70)), flour=lambda: prop_sack("دقيق", (245, 240, 230)),
              koshari=prop_koshari, rice=prop_rice, lentil=prop_lentil, pasta=prop_pasta, tomato=prop_tomato,
              garlic=prop_garlic, onion=prop_onion, stove=prop_stove, cylinder=prop_cylinder, sign=prop_sign,
              water=prop_water, plane=prop_plane, mill=prop_mill,
-             sack=lambda: prop_sack("سماد", (210, 200, 175)))
+             sack=lambda: prop_sack("سماد", (210, 200, 175)),
+             molokhia=prop_molokhia, greens=prop_greens, hen=prop_hen, hen2=prop_hen)
 _prop = {}
 def prop(name):
     if name not in _prop: _prop[name] = PROPS[name]()

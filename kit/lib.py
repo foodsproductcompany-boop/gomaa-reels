@@ -541,6 +541,42 @@ def prop_moon():
     d.polygon(S(240, 4, 300, 18, 240, 32), fill=(200, 40, 30))
     return down(im)
 
+def prop_hawawshi():
+    im, d = canvas(480, 320)
+    d.ellipse(S(10, 190, 470, 310), fill=(200, 205, 215))  # plate
+    d.ellipse(S(30, 200, 450, 295), fill=(235, 238, 244))
+    rnd = random.Random(31)
+    for x0 in (50, 250):  # two halves of a baladi loaf, crisp and stuffed
+        d.pieslice(S(x0, 110, x0 + 180, 330), 180, 360, fill=(196, 120, 50))
+        d.pieslice(S(x0 + 10, 120, x0 + 170, 320), 180, 360, fill=(214, 140, 64))
+        d.rectangle(S(x0, 212, x0 + 180, 226), fill=(150, 80, 40))  # meat layer
+        for _ in range(14):
+            x, y = rnd.uniform(x0 + 12, x0 + 165), rnd.uniform(210, 224)
+            d.ellipse(S(x, y, x + 10, y + 7), fill=(110, 55, 30))
+        for _ in range(4):
+            x = rnd.uniform(x0 + 20, x0 + 150)
+            d.ellipse(S(x, 213, x + 14, 221), fill=(90, 160, 70))  # pepper bits
+        for _ in range(12):
+            x, y = rnd.uniform(x0 + 30, x0 + 150), rnd.uniform(140, 205)
+            d.ellipse(S(x, y, x + 6, y + 4), fill=(160, 95, 40))
+        d.line(S(x0 + 4, 226, x0 + 176, 226), fill=(170, 100, 45), width=6 * SS)
+    for i in range(3):
+        d.arc(S(150 + i * 60, 30, 185 + i * 60, 110), 200, 340, fill=(255, 255, 255), width=4 * SS)
+    return down(im)
+def prop_cow():
+    im, d = canvas(320, 260)
+    for x in (80, 115, 205, 240): d.rectangle(S(x, 170, x + 22, 250), fill=(245, 242, 235))
+    for x in (80, 115, 205, 240): d.rectangle(S(x, 238, x + 22, 252), fill=(60, 50, 45))
+    d.rounded_rectangle(S(60, 80, 270, 195), radius=50 * SS, fill=(250, 248, 242), outline=(200, 195, 185), width=3 * SS)
+    for x, y, r in ((120, 110, 26), (200, 150, 30), (230, 100, 18)): d.ellipse(S(x - r, y - r, x + r, y + r), fill=(60, 50, 45))
+    d.line(S(62, 110, 30, 170), fill=(200, 195, 185), width=6 * SS); d.ellipse(S(20, 160, 40, 185), fill=(60, 50, 45))
+    d.ellipse(S(240, 40, 320, 130), fill=(250, 248, 242), outline=(200, 195, 185), width=3 * SS)  # head
+    d.ellipse(S(255, 95, 318, 135), fill=(240, 170, 170))  # muzzle
+    for x in (272, 298): d.ellipse(S(x - 4, 108, x + 4, 116), fill=(140, 80, 80))
+    d.ellipse(S(260, 62, 272, 76), fill=INK); d.ellipse(S(290, 62, 302, 76), fill=INK)
+    d.polygon(S(250, 48, 238, 20, 262, 42), fill=(230, 210, 160)); d.polygon(S(310, 48, 322, 20, 298, 42), fill=(230, 210, 160))
+    return down(im)
+
 PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_oven, dam=prop_dam,
              olive=prop_olive, olive2=prop_olive, sun=prop_sun,
              beans=lambda: prop_sack("فول", (170, 120, 70)), flour=lambda: prop_sack("دقيق", (245, 240, 230)),
@@ -549,7 +585,8 @@ PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_o
              water=prop_water, plane=prop_plane, mill=prop_mill,
              sack=lambda: prop_sack("سماد", (210, 200, 175)),
              molokhia=prop_molokhia, greens=prop_greens, hen=prop_hen, hen2=prop_hen,
-             mahshi=prop_mahshi, vine=prop_vine, zucchini=prop_zucchini, moon=prop_moon)
+             mahshi=prop_mahshi, vine=prop_vine, zucchini=prop_zucchini, moon=prop_moon,
+             hawawshi=prop_hawawshi, cow=prop_cow)
 _prop = {}
 def prop(name):
     if name not in _prop: _prop[name] = PROPS[name]()

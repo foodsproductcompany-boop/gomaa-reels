@@ -495,6 +495,52 @@ def prop_hen():
     d.arc(S(80, 110, 170, 190), 200, 340, fill=(210, 205, 195), width=5 * SS)  # wing
     return down(im)
 
+def prop_mahshi():
+    im, d = canvas(480, 320)
+    d.rounded_rectangle(S(10, 120, 470, 310), radius=30 * SS, fill=(150, 152, 160))  # tray
+    d.rounded_rectangle(S(28, 132, 452, 292), radius=24 * SS, fill=(190, 80, 40))  # tomato sauce
+    rnd = random.Random(21)
+    for row in range(3):  # rolled vine leaves
+        for i in range(6):
+            x, y = 50 + i * 36 + (row % 2) * 14, 150 + row * 42
+            d.rounded_rectangle(S(x, y, x + 32, y + 36), radius=12 * SS, fill=(85, 110, 45), outline=(60, 85, 30), width=2 * SS)
+            d.line(S(x + 6, y + 18, x + 26, y + 18), fill=(120, 145, 70), width=2 * SS)
+    for x, c in ((300, (95, 150, 60)), (360, (95, 150, 60))):  # zucchini
+        d.ellipse(S(x, 150, x + 52, 270), fill=c, outline=(60, 110, 40), width=3 * SS)
+        d.ellipse(S(x + 10, 150, x + 42, 172), fill=(245, 240, 220))
+    d.ellipse(S(405, 165, 455, 230), fill=(80, 160, 70))  # pepper
+    d.ellipse(S(405, 220, 455, 280), fill=(220, 60, 40))
+    for i in range(3):
+        d.arc(S(150 + i * 50, 40, 185 + i * 50, 120), 200, 340, fill=(255, 255, 255), width=4 * SS)
+    return down(im)
+def prop_vine():
+    im, d = canvas(240, 240)
+    pts = []
+    for k in range(10):
+        a = math.radians(-90 + k * 36); r = 105 if k % 2 == 0 else 60
+        pts += [120 + r * math.cos(a), 130 + r * math.sin(a)]
+    d.polygon(S(*pts), fill=(90, 140, 55), outline=(60, 100, 35))
+    for k in range(0, 10, 2):
+        a = math.radians(-90 + k * 36)
+        d.line(S(120, 130, 120 + 90 * math.cos(a), 130 + 90 * math.sin(a)), fill=(140, 185, 95), width=3 * SS)
+    d.line(S(120, 130, 120, 235), fill=(90, 70, 40), width=5 * SS)
+    return down(im)
+def prop_zucchini():
+    im, d = canvas(300, 160)
+    d.ellipse(S(20, 30, 280, 130), fill=(70, 130, 50), outline=(45, 95, 35), width=3 * SS)
+    for y in (60, 80, 100): d.line(S(50, y, 250, y), fill=(110, 170, 80), width=3 * SS)
+    d.rectangle(S(265, 65, 292, 95), fill=(150, 170, 90))
+    return down(im)
+def prop_moon():
+    im, d = canvas(480, 480)
+    c = 240
+    d.ellipse(S(c - 210, c - 210, c + 210, c + 210), fill=(225, 225, 215))
+    for x, y, r in ((170, 150, 40), (310, 200, 55), (200, 320, 35), (320, 340, 25), (120, 250, 22)):
+        d.ellipse(S(x - r, y - r, x + r, y + r), fill=(195, 195, 185))
+    d.line(S(240, 60, 240, 4), fill=(90, 90, 90), width=6 * SS)
+    d.polygon(S(240, 4, 300, 18, 240, 32), fill=(200, 40, 30))
+    return down(im)
+
 PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_oven, dam=prop_dam,
              olive=prop_olive, olive2=prop_olive, sun=prop_sun,
              beans=lambda: prop_sack("فول", (170, 120, 70)), flour=lambda: prop_sack("دقيق", (245, 240, 230)),
@@ -502,7 +548,8 @@ PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_o
              garlic=prop_garlic, onion=prop_onion, stove=prop_stove, cylinder=prop_cylinder, sign=prop_sign,
              water=prop_water, plane=prop_plane, mill=prop_mill,
              sack=lambda: prop_sack("سماد", (210, 200, 175)),
-             molokhia=prop_molokhia, greens=prop_greens, hen=prop_hen, hen2=prop_hen)
+             molokhia=prop_molokhia, greens=prop_greens, hen=prop_hen, hen2=prop_hen,
+             mahshi=prop_mahshi, vine=prop_vine, zucchini=prop_zucchini, moon=prop_moon)
 _prop = {}
 def prop(name):
     if name not in _prop: _prop[name] = PROPS[name]()

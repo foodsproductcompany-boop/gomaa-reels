@@ -328,6 +328,18 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       {[[0.3, 0.2], [1.2, 1.4], [2.3, 0.6], [4, 1.0], [5.2, 1.7]].map(([a, b], i) => (
         <mesh key={i} position={[0, -4, 0]} rotation={[b, a + lt * 0.12, 0]}><sphereGeometry args={[4.02, 32, 24, 0, 0.9, 0.5, 0.6]} /><meshStandardMaterial color="#4f9e58" /></mesh>))}
       <Host f={f} pos={[0, 0, 0]} yaw={0.1} />
+      {sc.props[0]?.[0] === "moon" ? (<>
+      {/* the moon, for sale */}
+      <group position={[1.7, 3.5, -5]} scale={[sunK, sunK, sunK]} rotation={[0, 0, lt * 0.15]}>
+        <mesh><sphereGeometry args={[1.6, 48, 32]} /><meshStandardMaterial color="#e4e2d6" roughness={0.95} emissive="#8a8878" emissiveIntensity={0.45} /></mesh>
+        {[[0.5, 0.4, 0.35], [-0.6, 0.2, 0.25], [0.1, -0.6, 0.3], [-0.3, 0.8, 0.18], [0.9, -0.3, 0.2], [-1.0, -0.5, 0.22]].map(([x, y, r], i) => {
+          const z = Math.sqrt(Math.max(0, 1.6 * 1.6 - x * x - y * y));
+          return <mesh key={i} position={[x, y, z - 0.04]} scale={[1, 1, 0.3]}><sphereGeometry args={[r, 16, 12]} /><meshStandardMaterial color="#b9b7aa" roughness={1} /></mesh>; })}
+        <mesh position={[-0.9, 1.75, 0]} rotation={[0, 0, 0.5]}><cylinderGeometry args={[0.03, 0.03, 0.9, 8]} /><meshStandardMaterial color="#777" /></mesh>
+        <mesh position={[-0.88, 2.15, 0]} rotation={[0, 0, 0.5]}><boxGeometry args={[0.5, 0.3, 0.02]} /><meshStandardMaterial color="#d23a2a" /></mesh>
+      </group>
+      {sunK > 0 && label(sc.props[0][2] as string, [2.1, 5.7, -5], sunK, 0.5)}
+      </>) : (<>
       {/* the sun, for sale */}
       <group position={[1.7, 3.6, -5]} scale={[sunK * (1 + 0.03 * Math.sin(lt * 4)), sunK * (1 + 0.03 * Math.sin(lt * 4)), sunK]} rotation={[0, 0, lt * 0.3]}>
         <mesh><sphereGeometry args={[1.5, 48, 32]} /><meshBasicMaterial color="#ffd23f" /></mesh>
@@ -336,6 +348,7 @@ const World: React.FC<{ f: number }> = ({ f }) => {
           <coneGeometry args={[0.25, 0.8, 4]} /><meshBasicMaterial color="#ffa526" /></mesh>)}
       </group>
       {sunK > 0 && label(sc.props[0][2] as string, [1.7, 6.3, -5], sunK, 0.5)}
+      </>)}
     </>);
   }
 

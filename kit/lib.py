@@ -577,6 +577,34 @@ def prop_cow():
     d.polygon(S(250, 48, 238, 20, 262, 42), fill=(230, 210, 160)); d.polygon(S(310, 48, 322, 20, 298, 42), fill=(230, 210, 160))
     return down(im)
 
+def prop_shai():
+    im, d = canvas(360, 380)
+    d.ellipse(S(30, 300, 330, 370), fill=(200, 205, 215))  # saucer
+    d.ellipse(S(50, 308, 310, 360), fill=(235, 238, 244))
+    d.polygon(S(95, 110, 265, 110, 240, 335, 120, 335), fill=(235, 242, 248))  # glass
+    d.polygon(S(103, 150, 257, 150, 238, 328, 122, 328), fill=(165, 60, 25))  # tea
+    d.polygon(S(110, 150, 250, 150, 247, 175, 113, 175), fill=(200, 95, 45))
+    d.line(S(115, 170, 130, 320), fill=(230, 140, 90), width=5 * SS)  # shine
+    d.ellipse(S(95, 100, 265, 122), outline=(210, 220, 228), width=4 * SS)
+    for cx_, cy_ in ((170, 120), (205, 105), (190, 85), (150, 100)):  # mint sprig
+        d.ellipse(S(cx_ - 26, cy_ - 16, cx_ + 26, cy_ + 16), fill=(60, 150, 60), outline=(40, 110, 40), width=2 * SS)
+        d.line(S(cx_ - 16, cy_, cx_ + 16, cy_), fill=(130, 200, 110), width=2 * SS)
+    d.line(S(180, 130, 185, 70), fill=(60, 110, 40), width=4 * SS)
+    for i in range(3):
+        d.arc(S(120 + i * 45, 0, 155 + i * 45, 70), 200, 340, fill=(255, 255, 255), width=4 * SS)
+    return down(im)
+def prop_kettle():
+    im, d = canvas(380, 360)
+    d.ellipse(S(60, 110, 320, 340), fill=(200, 205, 212), outline=(140, 145, 155), width=4 * SS)  # body
+    d.rectangle(S(130, 90, 250, 125), fill=(180, 185, 195))
+    d.ellipse(S(165, 60, 215, 100), fill=(120, 125, 135))  # lid knob
+    d.polygon(S(300, 220, 370, 140, 380, 150, 320, 260), fill=(185, 190, 200))  # spout
+    d.arc(S(10, 150, 120, 300), 90, 270, fill=(90, 60, 40), width=18 * SS)  # handle
+    d.ellipse(S(110, 170, 170, 210), fill=(235, 238, 244))  # shine
+    for i in range(3):
+        d.arc(S(330 + i * 12, 60 - i * 20, 365 + i * 12, 130 - i * 20), 200, 340, fill=(255, 255, 255), width=4 * SS)
+    return down(im)
+
 PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_oven, dam=prop_dam,
              olive=prop_olive, olive2=prop_olive, sun=prop_sun,
              beans=lambda: prop_sack("فول", (170, 120, 70)), flour=lambda: prop_sack("دقيق", (245, 240, 230)),
@@ -586,7 +614,9 @@ PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_o
              sack=lambda: prop_sack("سماد", (210, 200, 175)),
              molokhia=prop_molokhia, greens=prop_greens, hen=prop_hen, hen2=prop_hen,
              mahshi=prop_mahshi, vine=prop_vine, zucchini=prop_zucchini, moon=prop_moon,
-             hawawshi=prop_hawawshi, cow=prop_cow)
+             hawawshi=prop_hawawshi, cow=prop_cow,
+             shai=prop_shai, kettle=prop_kettle, mint=prop_greens,
+             sugar=lambda: prop_sack("سكر", (248, 248, 246)), tea=lambda: prop_sack("شاي", (150, 85, 45)))
 _prop = {}
 def prop(name):
     if name not in _prop: _prop[name] = PROPS[name]()

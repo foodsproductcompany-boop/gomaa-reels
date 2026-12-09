@@ -577,6 +577,59 @@ def prop_cow():
     d.polygon(S(250, 48, 238, 20, 262, 42), fill=(230, 210, 160)); d.polygon(S(310, 48, 322, 20, 298, 42), fill=(230, 210, 160))
     return down(im)
 
+def prop_tea():
+    im, d = canvas(300, 380)
+    d.ellipse(S(20, 300, 280, 370), fill=(200, 205, 215))  # saucer
+    d.ellipse(S(40, 308, 260, 358), fill=(235, 238, 244))
+    d.polygon(S(70, 90, 230, 90, 205, 335, 95, 335), fill=(225, 238, 245))  # glass
+    d.polygon(S(78, 135, 222, 135, 205, 330, 95, 330), fill=(165, 55, 25))  # tea
+    d.polygon(S(85, 140, 120, 140, 110, 320, 100, 320), fill=(200, 90, 45))
+    d.line(S(70, 90, 230, 90), fill=(250, 252, 255), width=6 * SS)
+    for cx_, cy_ in ((140, 95), (175, 80), (115, 75)):  # mint leaves on top
+        d.ellipse(S(cx_ - 26, cy_ - 15, cx_ + 26, cy_ + 15), fill=(60, 160, 70), outline=(35, 115, 45), width=3 * SS)
+        d.line(S(cx_ - 18, cy_, cx_ + 18, cy_), fill=(140, 210, 130), width=3 * SS)
+    d.line(S(190, 335, 240, 20), fill=(190, 195, 205), width=7 * SS)  # spoon
+    for i in range(3):
+        d.arc(S(95 + i * 40, -10, 130 + i * 40, 60), 200, 340, fill=(255, 255, 255), width=4 * SS)
+    return down(im)
+def prop_mint():
+    im, d = canvas(220, 280)
+    d.line(S(110, 270, 110, 40), fill=(70, 120, 50), width=8 * SS)
+    for y, side in ((60, 0), (100, 1), (140, 0), (180, 1), (220, 0)):
+        x = 110 + (40 if side else -40)
+        d.ellipse(S(x - 42, y - 22, x + 42, y + 22), fill=(60, 165, 75), outline=(35, 120, 45), width=3 * SS)
+        d.line(S(x - 30, y, x + 30, y), fill=(140, 215, 140), width=3 * SS)
+    d.ellipse(S(85, 20, 135, 60), fill=(80, 185, 90))
+    return down(im)
+def prop_teabox():
+    im, d = canvas(220, 260)
+    d.rounded_rectangle(S(25, 40, 195, 250), radius=12 * SS, fill=(200, 40, 40))
+    d.rectangle(S(25, 40, 195, 80), fill=(240, 200, 60))
+    d.ellipse(S(65, 120, 155, 210), fill=(250, 245, 230))
+    d.ellipse(S(90, 140, 130, 190), fill=(60, 150, 60))
+    out = down(im); ImageDraw.Draw(out).text((110, 60), shape("شاي"), font=font(34), fill=(150, 30, 30), anchor="mm")
+    return out
+def prop_teabush():
+    im, d = canvas(380, 340)
+    d.polygon(S(10, 330, 190, 40, 370, 330), fill=(150, 120, 80))  # mountain
+    d.polygon(S(150, 105, 190, 40, 230, 105, 205, 95, 190, 115, 172, 95), fill=(250, 250, 245))
+    rnd = random.Random(41)
+    for row in range(4):  # rows of tea bushes up the slope
+        y = 300 - row * 50
+        for k in range(5 - row):
+            x = 190 - (4 - row) * 34 + k * 68 + rnd.uniform(-6, 6)
+            d.ellipse(S(x - 30, y - 18, x + 30, y + 18), fill=(50, 140, 60), outline=(30, 100, 40), width=2 * SS)
+    return down(im)
+def prop_cane():
+    im, d = canvas(300, 400)
+    for i, x in enumerate((60, 110, 160, 210, 250)):
+        top = 40 + (i % 2) * 30
+        d.rectangle(S(x, top, x + 22, 395), fill=(170, 150, 70))
+        for y in range(top + 50, 395, 60): d.rectangle(S(x - 2, y, x + 24, y + 7), fill=(120, 100, 45))
+        d.polygon(S(x + 11, top, x - 40, top - 30, x + 11, top + 15), fill=(80, 150, 60))
+        d.polygon(S(x + 11, top + 5, x + 60, top - 25, x + 11, top + 20), fill=(70, 135, 55))
+    return down(im)
+
 PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_oven, dam=prop_dam,
              olive=prop_olive, olive2=prop_olive, sun=prop_sun,
              beans=lambda: prop_sack("فول", (170, 120, 70)), flour=lambda: prop_sack("دقيق", (245, 240, 230)),
@@ -586,7 +639,9 @@ PROPS = dict(sandwich=prop_sandwich, bread=prop_bread, oil=prop_oil, oven=prop_o
              sack=lambda: prop_sack("سماد", (210, 200, 175)),
              molokhia=prop_molokhia, greens=prop_greens, hen=prop_hen, hen2=prop_hen,
              mahshi=prop_mahshi, vine=prop_vine, zucchini=prop_zucchini, moon=prop_moon,
-             hawawshi=prop_hawawshi, cow=prop_cow)
+             hawawshi=prop_hawawshi, cow=prop_cow,
+             tea=prop_tea, mint=prop_mint, teabox=prop_teabox, teabush=prop_teabush, cane=prop_cane,
+             sugar=lambda: prop_sack("سكر", (245, 245, 240)))
 _prop = {}
 def prop(name):
     if name not in _prop: _prop[name] = PROPS[name]()
